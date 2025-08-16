@@ -1,0 +1,290 @@
+/* 基础与布局兜底 */
+:root {
+  --bg1: #111827;
+  --bg2: #1f2937;
+  --accent: #6ee7f4;
+  --primary: #8b5cf6;
+  --success: #10b981;
+  --warning: #f59e0b;
+  --danger: #ef4444;
+  --glass-bg: rgba(255, 255, 255, 0.08);
+  --glass-border: rgba(255, 255, 255, 0.2);
+  --text: #e5e7eb;
+  --muted: #9ca3af;
+}
+
+html, body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: radial-gradient(1200px 600px at 20% 10%, rgba(139,92,246,.25), transparent 40%),
+              radial-gradient(1000px 600px at 90% 5%, rgba(110,231,244,.25), transparent 45%),
+              linear-gradient(180deg, var(--bg1), var(--bg2));
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", Roboto, Arial, "Noto Sans", "PingFang SC", sans-serif;
+}
+
+.container {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 16px;
+}
+
+.app-header {
+  text-align: center;
+  padding: 24px 12px 8px;
+}
+.app-header h1 {
+  margin: 0;
+  font-weight: 700;
+  letter-spacing: .5px;
+  text-shadow: 0 8px 30px rgba(0,0,0,.5);
+}
+.app-header .subtitle {
+  margin: 8px 0 0;
+  color: var(--muted);
+}
+
+/* 控制区与按钮状态 */
+.controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 12px auto 18px;
+  padding: 12px 14px;
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: 14px;
+  box-shadow: 0 10px 30px rgba(0,0,0,.25), inset 0 1px 0 rgba(255,255,255,.08);
+  backdrop-filter: blur(8px);
+}
+
+.controls-left, .controls-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.btn {
+  appearance: none;
+  border: 1px solid rgba(255,255,255,.15);
+  color: var(--text);
+  background: linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.02));
+  padding: 8px 14px;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: transform .15s ease, box-shadow .15s ease, opacity .15s ease, background .15s ease;
+  box-shadow: 0 6px 18px rgba(0,0,0,.2), inset 0 1px 0 rgba(255,255,255,.06);
+}
+.btn:hover:not(.disabled):not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 10px 24px rgba(0,0,0,.28), inset 0 1px 0 rgba(255,255,255,.08);
+}
+.btn.primary {
+  border-color: rgba(139,92,246,.4);
+  background: linear-gradient(180deg, rgba(139,92,246,.35), rgba(139,92,246,.15));
+  box-shadow: 0 10px 24px rgba(139,92,246,.35), inset 0 1px 0 rgba(255,255,255,.08);
+}
+.btn.disabled,
+.btn:disabled {
+  opacity: .45;
+  cursor: not-allowed;
+  filter: grayscale(.2);
+  transform: none !important;
+  box-shadow: 0 4px 12px rgba(0,0,0,.16), inset 0 1px 0 rgba(255,255,255,.04);
+}
+
+/* 初始隐藏暂停按钮，由 JS 控制切换 */
+#pause-btn {
+  display: none;
+}
+
+.speed-label { color: var(--muted); font-size: 14px; }
+#speed-slider { width: 160px; }
+
+/* 3D 舞台 */
+.stage-wrap { margin: 10px 0 16px; }
+.scene {
+  perspective: 1200px;
+  perspective-origin: 50% 35%;
+}
+.stage {
+  position: relative;
+  height: 320px;
+  border-radius: 18px;
+  background: linear-gradient(180deg, rgba(255,255,255,.04), rgba(255,255,255,.02));
+  border: 1px solid var(--glass-border);
+  box-shadow: 0 12px 40px rgba(0,0,0,.35), inset 0 2px 0 rgba(255,255,255,.06);
+  transform-style: preserve-3d;
+  overflow: hidden;
+}
+
+/* 设备卡片：Client / Server / CA */
+.device {
+  position: absolute;
+  width: 150px;
+  height: 110px;
+  border-radius: 14px;
+  background: linear-gradient(180deg, rgba(255,255,255,.08), rgba(255,255,255,.02));
+  border: 1px solid rgba(255,255,255,.18);
+  box-shadow:
+    0 18px 50px rgba(0,0,0,.35),
+    inset 0 1px 0 rgba(255,255,255,.10);
+  transform: translateZ(0) rotateX(2deg);
+  display: grid;
+  place-items: center;
+  padding: 10px;
+  transition: transform .25s ease, box-shadow .25s ease, filter .25s ease;
+}
+.device:hover {
+  transform: translateZ(22px) rotateX(0deg) rotateY(2deg) scale(1.02);
+  box-shadow: 0 26px 70px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.12);
+}
+.device .label {
+  position: absolute;
+  bottom: 6px;
+  font-weight: 600;
+  color: var(--text);
+  text-shadow: 0 4px 12px rgba(0,0,0,.45);
+}
+.device img { width: 52px; height: 52px; filter: drop-shadow(0 6px 12px rgba(0,0,0,.35)); }
+
+/* 位置布局：左右两端 + 顶部 CA 居中 */
+.device.client { left: 24px; top: 180px; }
+.device.server { right: 24px; top: 180px; }
+.device.ca-authority { left: 50%; top: 24px; transform: translateX(-50%) translateZ(12px); }
+
+/* 轨道 */
+.track {
+  position: absolute;
+  left: 80px;
+  right: 80px;
+  top: 210px;
+  height: 4px;
+  border-radius: 3px;
+  background: linear-gradient(90deg, rgba(110,231,244,.6), rgba(139,92,246,.6));
+  box-shadow: 0 4px 16px rgba(139,92,246,.35);
+  transform: translateZ(4px);
+}
+
+/* 数据包 */
+.data-packet {
+  position: absolute;
+  top: 202px;
+  left: 80px; /* 起点与track左对齐 */
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 30%, #fff, var(--accent) 45%, rgba(110,231,244,.2));
+  box-shadow:
+    0 0 0 2px rgba(110,231,244,.15),
+    0 8px 18px rgba(110,231,244,.35);
+  display: none;
+  transform: translateZ(8px);
+}
+
+/* 动画关键帧：与JS一致的名称 */
+@keyframes moveRight {
+  0% { left: 80px; }
+  100% { left: calc(100% - 94px); } /* 右边距与server卡片呼应：80px边距 + 14px直径 */
+}
+@keyframes moveLeft {
+  0% { left: calc(100% - 94px); }
+  100% { left: 80px; }
+}
+
+/* 高亮状态：用于设备强调 */
+.highlight {
+  outline: 2px solid rgba(110,231,244,.7);
+  box-shadow: 0 0 0 4px rgba(110,231,244,.15), 0 20px 50px rgba(110,231,244,.35) !important;
+  filter: saturate(1.2) brightness(1.1);
+}
+
+/* 信息面板（毛玻璃） */
+.glass {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: 14px;
+  padding: 12px 16px;
+  box-shadow: 0 10px 30px rgba(0,0,0,.25), inset 0 1px 0 rgba(255,255,255,.08);
+  backdrop-filter: blur(8px);
+}
+
+.phase-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--accent);
+  margin: 0 0 10px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  opacity: 0.9;
+  border-bottom: 1px solid var(--glass-border);
+  padding-bottom: 8px;
+  animation: fadeIn .5s ease-in-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-5px); }
+  to { opacity: 0.9; transform: translateY(0); }
+}
+
+.info-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.description { color: var(--text); opacity: .95; line-height: 1.7; white-space: pre-wrap; }
+
+.desc-list {
+  list-style-type: none;
+  padding-left: 12px;
+  margin: 10px 0 0;
+  border-left: 2px solid var(--accent);
+}
+.desc-list li {
+  padding-left: 14px;
+  margin-bottom: 8px;
+  position: relative;
+}
+.desc-list li::before {
+  content: '•';
+  position: absolute;
+  left: -2px;
+  top: 0;
+  color: var(--accent);
+  font-weight: bold;
+}
+.desc-list li b {
+  color: var(--accent);
+  font-weight: 600;
+}
+.desc-list li.result {
+  font-weight: 600;
+  color: var(--success);
+  border-top: 1px dashed var(--glass-border);
+  padding-top: 10px;
+  margin-top: 10px;
+}
+.description p {
+  margin: 0;
+}
+
+/* 页脚 */
+.app-footer {
+  margin: 18px auto 28px;
+  text-align: center;
+  color: var(--muted);
+}
+
+/* 响应式优化 */
+@media (max-width: 860px) {
+  .device.client { left: 14px; }
+  .device.server { right: 14px; }
+  .track { left: 68px; right: 68px; top: 216px; }
+  .data-packet { top: 208px; }
+}

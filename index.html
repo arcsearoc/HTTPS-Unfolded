@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>HTTPS 全过程动画演示（离线单机版）</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/patch.css" />
+</head>
+<body>
+  <noscript>请启用JavaScript以观看HTTPS动画演示。</noscript>
+  <header class="app-header">
+    <h1>HTTPS 协议全过程动画演示</h1>
+  </header>
+
+  <main class="container">
+    <!-- 控制区 -->
+    <section class="controls" aria-label="控制面板">
+      <div class="controls-left">
+        <button id="prev-btn" class="btn" aria-label="上一步">⟵ 上一步</button>
+        <button id="play-btn" class="btn primary" aria-label="播放">▶ 播放</button>
+        <button id="pause-btn" class="btn" aria-label="暂停">⏸ 暂停</button>
+        <button id="next-btn" class="btn" aria-label="下一步">下一步 ⟶</button>
+      </div>
+
+    </section>
+
+    <!-- 3D 舞台 -->
+    <section class="stage-wrap" aria-label="3D舞台">
+      <div class="scene">
+        <div class="stage">
+          <div class="device client" title="客户端">
+            <img src="images/client.svg" alt="客户端" />
+            <div class="label">Client</div>
+          </div>
+
+          <div class="device server" title="服务器">
+            <img src="images/server.svg" alt="服务器" />
+            <div class="label">Server</div>
+          </div>
+
+          <div class="device ca-authority" title="证书颁发机构 CA">
+            <img src="images/ca.svg" alt="CA" />
+            <div class="label">CA</div>
+          </div>
+
+          <!-- 传输轨道与数据包 -->
+          <div class="track" aria-hidden="true"></div>
+          <div class="data-packet" aria-hidden="true"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 步骤信息 -->
+    <section class="info-panel glass" aria-live="polite">
+      <h3 id="phase-title" class="phase-title">正在准备...</h3>
+      <div class="info-header">
+        <h2 id="step-title">初始化中...</h2>
+        <div class="step-counter"><span id="current-step">1</span> / <span id="total-steps">6</span></div>
+      </div>
+      <div id="step-description" class="description">请点击“播放”或使用“下一步”开始学习。</div>
+    </section>
+  </main>
+
+  <footer class="app-footer">键盘支持：←/→ 上一步/下一步，空格 播放/暂停</footer>
+
+  <!-- 保证脚本加载顺序：先动画类，再控制器，最后初始化 -->
+  <script src="js/animation.js"></script>
+  <script src="js/controls.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
